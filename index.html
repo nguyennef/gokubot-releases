@@ -192,7 +192,7 @@
 </head>
 <body>
   <main class="container">
-    <div class="badge">GOKUBOT AI HUB • ANDROID LAUNCHER 24/7</div>
+    <div class="badge" id="versionBadge">GOKUBOT AI HUB • ANDROID LAUNCHER 24/7</div>
     <h1>GokuBot</h1>
     <p class="subtitle">
       Trợ lý ảo giọng nói thông minh &amp; Trung tâm giải trí cho điện thoại Android.<br />
@@ -259,6 +259,16 @@
         document.getElementById("btnArmV7").href = baseRelease + "gokubot-armeabi-v7a.apk";
         document.getElementById("repoReleasesLink").href =
           "https://github.com/" + owner + "/" + repo + "/releases";
+
+        fetch("https://api.github.com/repos/" + owner + "/" + repo + "/releases/latest")
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (rel) {
+            if (rel && rel.name) {
+              var badge = document.getElementById("versionBadge");
+              if (badge) badge.textContent = "GOKUBOT AI HUB • " + rel.name.toUpperCase();
+            }
+          })
+          .catch(function () {});
       }
     })();
   </script>
